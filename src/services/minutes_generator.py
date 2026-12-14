@@ -80,3 +80,31 @@ class MeetingMinutesPipeline:
             transcript=transcription_result.text,
             metadata=metadata,
         )
+
+    def generate_from_transcript(
+        self,
+        transcript: str,
+        metadata: MeetingMetadata | None = None,
+        on_progress: ProgressCallback | None = None,
+    ) -> MeetingMinutesResult:
+        """Generate structured meeting minutes directly from a pasted transcript or notes."""
+        progress = on_progress or _noop_progress
+        metadata = metadata or MeetingMetadata()
+
+        progress(0.25, "Preparing notes and metadata...")
+        logger.info("Generating meeting minutes from pasted transcript/notes.")
+
+        progress(0.55, "Synthesizing meeting minutes with Llama 3.2...")
+        minutes_markdown = self.summarization_service.generate_minutes(
+            transcript=transcript,
+            metadata=metadata,
+        )
+
+        progress(1.0, "Meeting minutes generated successfully.")
+        logger.info("Transcript-only pipeline completed successfully.")
+
+        return MeetingMinutesResult(
+            markdown=minutes_markdown,
+            transcript=transcript.strip(),
+            metadata=metadata,
+        )
