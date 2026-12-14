@@ -52,7 +52,7 @@ The project can run locally on a CUDA-enabled machine or as a cloud-hosted Gradi
 
 ## Features
 
-- 🎙️ **Flexible media input** — upload audio/video files or record directly with your microphone, supporting `.mp3`, `.wav`, `.m4a`, `.flac`, `.ogg`, `.webm`, `.mp4`, `.mpeg`, `.mpga`, and more.
+- 🎙️ **Flexible input modes** — paste raw notes or transcripts directly (`generate_from_transcript`), upload audio/video files (`.mp3`, `.wav`, `.m4a`, `.flac`, `.ogg`, `.webm`, `.mp4`, `.mpeg`, `.mpga`), or record directly with your microphone.
 
 - 📝 **Local, open-source transcription** via `openai/whisper-medium.en`, automatically using your GPU when available and falling back to CPU otherwise.
 
@@ -81,7 +81,7 @@ The project can run locally on a CUDA-enabled machine or as a cloud-hosted Gradi
 
 - 🪵 **Structured logging** throughout the application with no stray `print()` calls.
 
-- 🎨 **Polished Gradio UI** with a custom theme, tabs, accordions, metadata inputs, download controls, and an About section.
+- 🎨 **Editorial Gradio workspace UI** — warm alabaster theme (`Instrument Serif`, `Plus Jakarta Sans`, `JetBrains Mono`), `New minutes` composer, `Recent meetings` switcher, `Focus / Decisions / Plan` highlight cards, `AI Minutes / Action Items / Transcript` tabs, and one-click export controls.
 
 - 🧪 **Automated test suite** for validation, prompt building, and export functionality using `pytest`.
 
@@ -829,4 +829,4 @@ This project is released under the [MIT License](LICENSE).
 
 GitHub:
 
-https://github.com/khaledAlzeer/ai-meeting-minutes-generator
+https://github.com/Sejalc6787/AI-MINUTES-MEETING-GENERATOR
