@@ -11,14 +11,19 @@ authors = [
 keywords = ["ai", "whisper", "llama", "gradio", "transformers", "meeting-minutes", "transcription", "llm"]
 
 dependencies = [
-    "torch>=2.2.0",
-    "transformers==4.57.6",
-    "accelerate>=0.30.0",
-    "bitsandbytes>=0.43.0",
+    "fastapi>=0.115.2",
     "gradio==5.50.0",
     "huggingface_hub>=0.24.0",
     "python-dotenv>=1.0.1",
     "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+ai = [
+    "torch>=2.2.0",
+    "transformers==4.57.6",
+    "accelerate>=0.30.0",
+    "bitsandbytes>=0.43.0",
     "modal>=1.5.5",
 ]
 
